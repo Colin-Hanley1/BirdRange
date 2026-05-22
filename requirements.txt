@@ -1,0 +1,3 @@
+# Build-time only (runs build_index.py to refresh the static data).
+httpx==0.27.2
+python-dotenv==1.0.1

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ece4ce" />
+  <title>BirdRange — find where bird species overlap</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>BirdRange</h1>
+        <p class="tagline">Where do these birds overlap?</p>
+      </div>
+    </header>
+
+    <section class="control">
+      <label for="search">Add a species</label>
+      <div class="search-wrap">
+        <input id="search" type="text" autocomplete="off" placeholder="e.g. Pileated Woodpecker" />
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+      <p class="hint">Add as many species as you like. We'll find the US counties where every one of them has been recorded.</p>
+    </section>
+
+    <section class="control">
+      <div class="chips" id="chips"></div>
+      <div class="chip-actions">
+        <button class="link-button" type="button" id="browseCountyBtn">Browse by county →</button>
+        <button class="link-button link-button--muted" type="button" id="clearAllBtn" hidden>Clear all</button>
+      </div>
+    </section>
+
+    <section class="control">
+      <button id="run" class="primary" disabled>Find overlap</button>
+      <p class="hint" id="status"></p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <button id="resultsClose" class="results-close" aria-label="hide results">×</button>
+      <h2>Overlap</h2>
+      <div class="overlap-stat" id="overlapStat">
+        <span class="overlap-count" id="overlapCount">—</span>
+        <span class="overlap-label" id="overlapLabel">counties where all selected species have been recorded</span>
+      </div>
+      <ul class="species-stats" id="speciesStats"></ul>
+      <p class="hint">Range = eBird lifetime species lists per county. Index built <span id="builtAtLabel">—</span>. Click a county to see which selected species are present.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="https://ebird.org/api/keygen" target="_blank" rel="noopener">Data via eBird</a>
+      <span>·</span>
+      <a href="https://documenter.getpostman.com/view/664302/S1ENwy59" target="_blank" rel="noopener">API docs</a>
+    </footer>
+  </aside>
+
+  <main id="map-wrap">
+    <div id="map"></div>
+    <div id="legend" class="legend" hidden>
+      <div class="legend-row">
+        <span class="swatch" id="legendTopSwatch"></span>
+        <span id="legendTopLabel">All species observed</span>
+      </div>
+      <div class="legend-row">
+        <span class="swatch swatch-some"></span>
+        <span>Some species observed</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="countyModal" class="modal" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <button class="modal-back" type="button" id="modalBack" hidden aria-label="back">‹</button>
+        <h2 id="modalTitle">Browse a county</h2>
+        <button class="modal-close" type="button" id="modalClose" aria-label="close">×</button>
+      </header>
+
+      <div class="modal-view" id="countyPickerView">
+        <input id="countySearch" type="text" autocomplete="off"
+               placeholder="Type a county name (e.g. Ravalli, Larimer)…" />
+        <ul class="county-results" id="countyResults"></ul>
+        <p class="hint" id="countyPickerHint">Start typing to find a county.</p>
+      </div>
+
+      <div class="modal-view" id="countyDetailView" hidden>
+        <div class="county-detail-header">
+          <span id="countyDetailCount" class="muted">— species recorded</span>
+          <input id="speciesFilter" type="text" autocomplete="off"
+                 placeholder="Filter species in this county…" />
+        </div>
+        <ul class="species-list" id="countySpeciesList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
