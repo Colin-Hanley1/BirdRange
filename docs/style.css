@@ -654,48 +654,67 @@ body.modal-open {
   #sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--border);
-    padding-top: max(12px, env(safe-area-inset-top));
+    padding-top: max(10px, env(safe-area-inset-top));
     padding-left: max(14px, env(safe-area-inset-left));
     padding-right: max(14px, env(safe-area-inset-right));
-    padding-bottom: 14px;
-    gap: 12px;
+    padding-bottom: 10px;
+    gap: 8px;
     overflow: visible;
     max-height: none;
   }
 
   .brand { gap: 10px; align-items: center; }
-  .brand-mark { width: 26px; height: 26px; }
-  .brand h1 { font-size: 17px; }
+  .brand-mark { width: 24px; height: 24px; }
+  .brand h1 { font-size: 15px; }
   .tagline { display: none; }
 
-  .control { gap: 8px; }
-  .control label { font-size: 11.5px; letter-spacing: 0.07em; }
+  /* Section header labels and explanatory hints are redundant on mobile —
+     the placeholder text and visible context make them obvious, and they
+     cost ~50–70 px of vertical space the map needs. The status hint
+     (#status) is kept since it surfaces errors and "looking up…" state. */
+  .control { gap: 6px; }
+  .control > label { display: none; }
+  .control > .hint:not(#status) { display: none; }
 
   /* All form inputs at 16px so iOS doesn't auto-zoom on focus. */
   #search,
   #countySearch,
   #speciesFilter {
     font-size: 16px;
-    padding: 13px 14px;
+    padding: 12px 14px;
   }
 
-  .suggestions { max-height: 44vh; }
+  .suggestions { max-height: 50vh; }
   .suggestions li {
     padding: 12px 12px;
     font-size: 14.5px;
     min-height: 44px;
   }
 
-  /* Keep chips area from eating the map: cap shorter on mobile. */
+  /* Single-line horizontal scroll for chips — keeps the sidebar short
+     even when many species are selected. */
   .chips {
-    max-height: 160px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: 48px;
+    min-height: 0;
     gap: 7px;
+    padding: 2px 2px 6px;
+    margin: -2px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
   }
+  .chips:empty { display: none; }
+  .chips::-webkit-scrollbar { height: 4px; width: 0; }
+  .chips::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
   .chip {
     padding: 7px 10px;
     font-size: 14px;
     line-height: 1.1;
-    min-height: 36px;
+    min-height: 38px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
   }
   .chip button {
     width: 32px;
@@ -709,21 +728,23 @@ body.modal-open {
   }
   .chip button:active { background: rgba(43, 39, 31, 0.08); }
 
-  /* Link buttons get a proper tap zone. */
+  /* Link buttons get a proper tap zone but don't claim a full 44px row. */
   .link-button {
-    padding: 10px 0;
-    font-size: 14px;
-    min-height: 44px;
+    padding: 8px 0;
+    font-size: 13.5px;
+    min-height: 40px;
   }
-  .chip-actions { gap: 14px; }
+  .chip-actions { gap: 14px; min-height: 0; }
 
   .primary {
-    padding: 15px 16px;
+    padding: 14px 16px;
     font-size: 16px;
     min-height: 48px;
   }
 
-  #status { font-size: 13px; min-height: 18px; }
+  /* Status: hidden until it has text; collapses to zero when empty. */
+  #status { font-size: 13px; min-height: 0; }
+  #status:empty { display: none; }
   #status.busy::after { width: 12px; height: 12px; }
   .hint { font-size: 12.5px; }
   .foot { display: none; }
@@ -758,19 +779,20 @@ body.modal-open {
     background: rgba(251, 248, 238, 0.96);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 16px 16px 18px;
+    padding: 14px 14px 16px;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     box-shadow: 0 14px 32px rgba(74, 60, 30, 0.18);
-    max-height: 55vh;
+    max-height: 45vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
-  #results h2 { margin-top: 0; font-size: 12.5px; }
-  .overlap-stat { padding: 14px 16px; }
-  .overlap-count { font-size: 26px; }
-  .overlap-label { font-size: 13px; }
-  .species-stats li { font-size: 14px; padding: 9px 11px; min-height: 40px; }
+  #results h2 { margin-top: 0; margin-bottom: 8px; font-size: 11.5px; }
+  .overlap-stat { padding: 12px 14px; margin-bottom: 10px; }
+  .overlap-count { font-size: 24px; }
+  .overlap-label { font-size: 12.5px; }
+  .species-stats li { font-size: 14px; padding: 8px 10px; min-height: 38px; }
+  .results .hint { font-size: 11.5px; display: block; }
 
   #map-wrap { min-height: 0; }
 

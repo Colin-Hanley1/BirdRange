@@ -62,7 +62,10 @@
       "Bash(curl -s http://127.0.0.1:8765/data/species_county_index.json)",
       "Bash(node --check docs/app.js)",
       "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} %{size_download}B  /style.css\\\\n\" http://127.0.0.1:8765/style.css)",
-      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} %{size_download}B  /app.js\\\\n\"    http://127.0.0.1:8765/app.js)"
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} %{size_download}B  /app.js\\\\n\"    http://127.0.0.1:8765/app.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}B /\\\\n\"           http://127.0.0.1:8765/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}B /style.css\\\\n\"  http://127.0.0.1:8765/style.css)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}B /app.js\\\\n\"     http://127.0.0.1:8765/app.js)"
     ]
   }
 }

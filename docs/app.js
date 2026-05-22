@@ -623,6 +623,7 @@ function removeSpecies(code) {
 }
 
 function renderChips() {
+  const previousCount = els.chips.childElementCount;
   els.chips.innerHTML = state.species
     .map(
       (s) => `
@@ -637,6 +638,13 @@ function renderChips() {
     btn.addEventListener("click", () => removeSpecies(btn.getAttribute("data-code")));
   }
   if (els.clearAllBtn) els.clearAllBtn.hidden = state.species.length === 0;
+  // When the chips row scrolls horizontally (mobile) and a new chip was just
+  // added, slide it into view so the user sees what they just added.
+  if (state.species.length > previousCount && els.chips.scrollWidth > els.chips.clientWidth) {
+    requestAnimationFrame(() => {
+      els.chips.scrollTo({ left: els.chips.scrollWidth, behavior: "smooth" });
+    });
+  }
 }
 
 function clearAll() {
